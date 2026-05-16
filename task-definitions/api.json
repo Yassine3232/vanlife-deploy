@@ -1,0 +1,26 @@
+{
+  "family": "vanlife-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "[ton-user]/vanlife-api:1.0",
+      "portMappings": [
+        {
+          "containerPort": 3000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "DB_HOST", "value": "[ton-endpoint-rds]" },
+        { "name": "DB_PORT", "value": "3306" },
+        { "name": "DB_NAME", "value": "vanlife" },
+        { "name": "DB_USER", "value": "admin" },
+        { "name": "DB_PASS", "value": "[ton-password]" }
+      ]
+    }
+  ]
+}
